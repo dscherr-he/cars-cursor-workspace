@@ -1,0 +1,13 @@
+---
+description: Offer to switch back to main and delete the feature branch after a task is complete or a PR is opened
+alwaysApply: false
+---
+
+# Offer Branch Cleanup When Done
+
+When you have finished a task (changes committed, PR opened, or user confirms work is complete), always offer to clean up by returning the repo to `main`:
+
+1. **Offer explicitly**: Ask if the user wants to clean up — e.g., "Want me to switch back to `main` and delete the feature branch?"
+2. **If yes**: Run `git checkout main && git pull` in the relevant repo, then `git branch -d <branch-name>` to delete the local branch.
+3. **If the branch has an open PR or unmerged changes**: Note this before deleting and let the user decide.
+4. **Scope**: Only clean up the repo(s) you worked in during the task — do not touch other repos.

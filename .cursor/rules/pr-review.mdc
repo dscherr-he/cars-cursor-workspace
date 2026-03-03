@@ -1,0 +1,77 @@
+---
+description: PR review guidelines — use when reviewing a PR, posting inline comments, or auditing a diff
+alwaysApply: false
+---
+
+# PR Review Guidelines
+
+## Inline Comments
+
+When reviewing pull requests and explaining code issues, **always post inline comments directly on the code in the diff viewer** rather than only in the general review summary.
+
+### Why
+
+- Inline comments appear directly next to the problematic code
+- Easier for the author to understand context
+- Can be resolved individually as issues are fixed
+- Better for discussion threads on specific lines
+
+### How to Post Inline Comments
+
+Use the GitHub API with JSON input. The `line` parameter must be an **integer**; using `-f line=218` sends a string and can cause 422 errors. Use `--input -` with JSON:
+
+```bash
+gh api --method POST repos/{owner}/{repo}/pulls/{pr_number}/comments \
+  --input - <<'EOF'
+{
+  "body": "Your comment here",
+  "commit_id": "{commit_sha}",
+  "path": "{file_path}",
+  "line": 218,
+  "side": "RIGHT"
+}
+EOF
+```
+
+#### Getting Required Information
+
+1. **Commit SHA:** `gh pr view {pr_number} --repo {repo} --json headRefOid | jq -r .headRefOid`
+2. **Line numbers:** Use the line number in the **PR head file**, not the diff position. Fetch and inspect:
+   ```bash
+   git fetch origin pull/{pr_number}/head:pr-{pr_number}
+   git show pr-{pr_number}:{file_path} | awk 'NR>=N && NR<=M {print NR": "$0}'
+   ```
+3. **Post the comment** on the specific line with helpful context
+
+### What to Comment On
+
+Post inline comments for:
+- 🔴 **Critical bugs** - Logic errors, security issues
+- ⚠️ **Warnings** - Potential issues, code smells
+- 💡 **Suggestions** - Improvements, optimizations
+- ✅ **Praise** - Well-written code, good patterns
+
+### Comment Format
+
+Be clear and actionable:
+- Explain the issue
+- Show why it's a problem
+- Provide the fix or suggestion
+- Include AI disclosure footer (see `ai-disclosure.mdc`)
+
+Example:
+```
+🔴 **Critical Bug:** Brief explanation of the issue.
+
+**Problem:** Detailed explanation of why this is wrong.
+
+**Fix:** Show the correct code.
+```
+
+## Review Workflow
+
+1. Read the PR diff
+2. Identify issues in the code
+3. For each issue, post an inline comment on the specific line
+4. Post a summary review comment with overall feedback
+5. Set review status (approve, request changes, comment)

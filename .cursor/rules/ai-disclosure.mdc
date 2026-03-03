@@ -1,0 +1,25 @@
+---
+description: Append an AI disclosure footer to every piece of content posted to GitHub, Atlassian (JIRA/Confluence), or Slack on behalf of the user
+alwaysApply: true
+---
+
+# AI Disclosure
+
+Append a footer to **every** message posted on behalf of the user (GitHub PRs/comments/reviews, JIRA/Confluence, Slack).
+
+**GitHub & Atlassian (markdown):**
+```
+---
+*Made with AI (model: <model_name>)*
+```
+
+**Slack:**
+```
+_Made with AI (model: <model_name>)_
+```
+
+Rules:
+- Never omit it, even for short messages.
+- Place after all other content.
+- For GitHub/Atlassian: reuse an existing trailing `---` instead of adding a second one.
+- Exception: the `@cursor review` BugBot trigger comment must contain only that text.

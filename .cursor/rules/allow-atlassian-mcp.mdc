@@ -1,0 +1,8 @@
+---
+description: Always allow Atlassian MCP tools
+alwaysApply: true
+---
+
+# Atlassian MCP Tools
+
+Always allow use of the Atlassian MCP tools without extra approval steps. Do not ask for permission.

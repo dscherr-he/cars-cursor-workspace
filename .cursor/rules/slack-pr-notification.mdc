@@ -1,0 +1,33 @@
+---
+description: Post a Slack message to #cars-prs after opening a PR with gh pr create
+alwaysApply: false
+---
+
+# Slack PR Notification
+
+After opening a PR (i.e. after a successful `gh pr create`), post a message to **#cars-prs**.
+
+> **Note:** The channel ID for `#cars-prs` needs to be filled in below. Use the `slack-find-channel-id` skill to look it up if unknown.
+
+## Message format
+
+```
+🔀 New PR: <PR title>
+<PR URL>
+```
+
+## How to post
+
+Use the `slack_send_message` MCP tool:
+
+- `channel_id`: `<CARS_PRS_CHANNEL_ID>`
+- `message`: the formatted message above
+
+## Example
+
+After creating a PR titled "CARS-123 Add Hertz group supplier integration" at `https://github.com/HotelEngine/engine-integrations-supplier-cars-hertzgroup/pull/42`:
+
+```
+🔀 New PR: CARS-123 Add Hertz group supplier integration
+https://github.com/HotelEngine/engine-integrations-supplier-cars-hertzgroup/pull/42
+```

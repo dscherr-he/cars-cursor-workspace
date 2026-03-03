@@ -1,0 +1,28 @@
+---
+description: Offer to trigger a BugBot review after opening a PR with gh pr create
+alwaysApply: false
+---
+
+# Offer BugBot Review After Opening a PR
+
+After opening a PR (i.e. after a successful `gh pr create`), always ask the user if they would like to trigger a BugBot review before moving on.
+
+## How to ask
+
+Say something like:
+
+> Would you like me to trigger a BugBot review on this PR?
+
+## If yes
+
+Post a comment on the PR with the text `@cursor review`:
+
+```bash
+gh pr comment <PR_NUMBER> --repo <owner>/<repo> --body "@cursor review"
+```
+
+Do not add an AI disclosure footer to this comment — it must contain only `@cursor review` to trigger BugBot correctly.
+
+## If no
+
+Skip it and continue.

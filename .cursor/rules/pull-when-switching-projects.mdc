@@ -1,0 +1,14 @@
+---
+description: Pull latest when switching to a project if the working tree has no active changes
+alwaysApply: true
+---
+
+# Pull Latest When Switching Projects
+
+When switching to a different project (top-level folder / repo) in this workspace:
+
+1. **Check for active changes** in that project's repo: uncommitted changes, unstaged files, or untracked files that matter.
+2. **If the working tree is clean** (no local changes that would be overwritten), run `git pull` in that project's directory before doing other work.
+3. **If there are active changes**, do not pull; leave the repo as-is and either mention it or ask the user how they want to proceed.
+
+Apply this only in the project folder you're about to work in; do not pull across multiple repos in one go. Each top-level folder is its own repo — run git commands only inside the single repo you're switching to.

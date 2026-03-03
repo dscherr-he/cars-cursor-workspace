@@ -1,0 +1,12 @@
+---
+description: Treat "in xxx project" queries as GitHub repos and clone if missing
+alwaysApply: true
+---
+
+# Project Repository Handling
+
+When the user says "in xxx project", treat it as the `HotelEngine/xxx` GitHub repo.
+
+1. Check if the folder exists alongside this workspace file.
+2. If missing, clone it: `git clone git@github.com:HotelEngine/xxx.git`
+3. Proceed with the user's question in that folder.

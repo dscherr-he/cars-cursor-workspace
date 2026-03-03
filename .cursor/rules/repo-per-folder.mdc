@@ -1,0 +1,10 @@
+---
+description: Each top-level folder is its own HotelEngine GitHub repo
+alwaysApply: true
+---
+
+# Repo Boundaries
+
+- Treat every top-level folder as a separate GitHub repository in the `HotelEngine` org.
+- Do not assume a shared git history across folders; avoid git operations that span multiple folders.
+- When proposing changes, keep edits scoped to the relevant folder/repo.

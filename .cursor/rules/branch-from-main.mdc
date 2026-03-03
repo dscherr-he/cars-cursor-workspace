@@ -1,0 +1,12 @@
+---
+description: Always create new branches from main
+alwaysApply: true
+---
+
+# Branch From Main
+
+When creating a new git branch, always branch off `main` unless the user explicitly specifies a different base branch.
+
+1. **Checkout main first**: Run `git checkout main && git pull` before creating the new branch.
+2. **Create the branch**: Run `git checkout -b <branch-name>` from the up-to-date `main`.
+3. **If told otherwise**: Only use a different base branch when the user explicitly requests it (e.g., "branch off `develop`" or "base it on `feature-x`").
